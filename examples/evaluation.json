@@ -1,0 +1,23 @@
+{
+  "metrics": {
+    "accuracy": 0.7761,
+    "precision": 0.5925,
+    "recall": 0.5053,
+    "f1": 0.5455,
+    "roc_auc": 0.8311
+  },
+  "slices": {
+    "Month-to-month": {
+      "n": 790,
+      "f1": 0.5897
+    },
+    "One year": {
+      "n": 290,
+      "f1": 0.0
+    },
+    "Two year": {
+      "n": 327,
+      "f1": 0.0
+    }
+  }
+}

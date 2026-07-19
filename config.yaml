@@ -1,0 +1,54 @@
+# Configuration for the churn ML pipeline.
+# Edit this file to experiment — no code changes needed.
+
+seed: 42
+
+data:
+  # Public IBM "Telco Customer Churn" dataset (no login required).
+  url: "https://raw.githubusercontent.com/IBM/telco-customer-churn-on-icp4d/master/data/Telco-Customer-Churn.csv"
+  raw_csv: "data/raw/telco_churn.csv"
+  target: "Churn"
+  test_size: 0.2
+
+features:
+  numeric:
+    - tenure
+    - MonthlyCharges
+    - TotalCharges
+    - SeniorCitizen
+  categorical:
+    - Contract
+    - InternetService
+    - PaymentMethod
+    - OnlineSecurity
+    - TechSupport
+    - Partner
+    - Dependents
+    - PaperlessBilling
+  # Engineered features created in churnkit/features.py
+  engineered:
+    avg_monthly_spend: true   # TotalCharges / (tenure + 1)
+    tenure_bucket: true       # tenure binned into 0-6m / 6-24m / 24-48m / 48m+
+  scale_numeric: true         # StandardScaler on numeric cols (set false for tree models)
+
+model:
+  # algorithm: logistic_regression | random_forest | gradient_boosting
+  algorithm: gradient_boosting
+  params:
+    n_estimators: 200
+    max_depth: 3
+    learning_rate: 0.1
+    # random-forest / logistic params are ignored if not applicable
+    min_samples_leaf: 1
+    C: 1.0
+
+evaluation:
+  slice_column: Contract      # report per-segment F1 for this column
+
+output:
+  model_path: "artifacts/model.joblib"
+  test_csv: "artifacts/test.csv"
+  reports_dir: "artifacts/reports"
+
+tracking:
+  dir: "artifacts/runs"       # lightweight JSONL run log (+ MLflow if installed)
